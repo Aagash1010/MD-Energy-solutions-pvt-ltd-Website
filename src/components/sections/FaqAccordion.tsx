@@ -15,24 +15,24 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
         return (
           <div
             key={item.id}
-            className="overflow-hidden rounded-2xl border border-surface-border bg-white shadow-sm"
+            className="overflow-hidden rounded-2xl border border-primary/15 bg-white shadow-card transition-colors hover:border-secondary/45"
           >
             <button
               type="button"
               onClick={() => setOpenId(isOpen ? null : item.id)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-semibold text-forest transition-colors hover:bg-forest-50/50"
+              className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-semibold text-primary transition-colors hover:bg-secondary-50/50"
             >
               <span>{item.question}</span>
               <ChevronDown
                 className={cn(
-                  "h-5 w-5 shrink-0 text-solar-green transition-transform duration-200",
+                  "h-5 w-5 shrink-0 text-secondary transition-transform duration-200",
                   isOpen && "rotate-180",
                 )}
               />
             </button>
             {isOpen && (
-              <div className="border-t border-surface-border px-6 py-4 text-sm leading-relaxed text-midnight/75">
+              <div className="border-t border-surface-border px-6 py-4 text-sm leading-relaxed text-ink-body">
                 {item.answer}
               </div>
             )}

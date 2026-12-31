@@ -15,25 +15,46 @@ export function BrandLogo({
     <Link
       href="/"
       className={cn(
-        "inline-flex items-center rounded-xl transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-green",
-        isLight
-          ? "bg-white px-2.5 py-1.5 shadow-sm"
-          : "bg-transparent py-0.5",
+        "inline-flex items-center gap-3 rounded-xl py-1 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary",
         className,
       )}
       aria-label={`${siteConfig.companyName} Home`}
     >
-      <Image
-        src="/images/md-energy-logo.jpg"
-        alt={siteConfig.companyName}
-        width={152}
-        height={102}
-        priority
+      <span
         className={cn(
-          "h-12 w-auto object-contain sm:h-14",
-          !isLight && "mix-blend-multiply",
+          "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl p-1.5 transition-colors",
+          isLight
+            ? "bg-white/95 shadow-sm ring-1 ring-white/25"
+            : "bg-secondary-50/90 ring-1 ring-primary/10",
         )}
-      />
+      >
+        <Image
+          src="/images/md-energy-mark.png"
+          alt=""
+          width={64}
+          height={64}
+          priority
+          className="h-full w-full object-contain"
+        />
+      </span>
+      <span className="flex flex-col leading-none">
+        <span
+          className={cn(
+            "font-display text-base sm:text-[17px] font-extrabold tracking-tight",
+            isLight ? "text-white" : "text-primary",
+          )}
+        >
+          MD ENERGY
+        </span>
+        <span
+          className={cn(
+            "mt-1 text-[10px] font-semibold uppercase tracking-[0.14em]",
+            isLight ? "text-white/75" : "text-secondary-700",
+          )}
+        >
+          Solutions (Pvt) Ltd
+        </span>
+      </span>
     </Link>
   );
 }

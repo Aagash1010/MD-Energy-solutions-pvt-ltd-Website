@@ -19,18 +19,18 @@ export function BookingForm({
   const [notes, setNotes] = useState("");
 
   const inputCls =
-    "w-full rounded-xl border border-surface-border bg-white px-4 py-2.5 text-sm text-midnight placeholder:text-midnight/40 focus:border-solar-green focus:outline-none focus:ring-2 focus:ring-solar-green/20";
+    "w-full rounded-xl border border-primary/25 bg-white px-4 py-3 text-sm text-primary placeholder:text-ink-secondary transition-colors focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/25";
 
   if (submitted) {
     return (
       <Card className="mx-auto max-w-2xl p-8 text-center space-y-4">
-        <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-forest-50 text-solar-green">
+        <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-secondary-50 text-secondary">
           <CheckCircle2 className="h-8 w-8" />
         </div>
-        <h2 className="text-2xl font-bold text-forest">
+        <h2 className="text-2xl font-bold text-primary">
           {isMaint ? "Maintenance Request Validated" : "Inspection Request Validated"}
         </h2>
-        <p className="rounded-xl bg-surface-alt p-4 text-xs text-midnight/70 leading-relaxed">
+        <p className="rounded-xl bg-surface-alt p-4 text-xs text-ink-body leading-relaxed">
           Live slot-conflict checking and technician assignment connect in <strong>Phase 05</strong> (Prisma transactional bookings).
         </p>
         <Button variant="outline" onClick={() => setSubmitted(false)}>
@@ -47,26 +47,26 @@ export function BookingForm({
           e.preventDefault();
           setSubmitted(true);
         }}
-        className="space-y-4"
+        className="space-y-5"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-forest">Full Name *</label>
+            <label className="mb-1.5 block text-sm font-semibold text-primary">Full Name *</label>
             <input required className={inputCls} value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your full name" />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-forest">Phone Number *</label>
+            <label className="mb-1.5 block text-sm font-semibold text-primary">Phone Number *</label>
             <input required className={inputCls} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+94 77 000 0000" />
           </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-forest">Preferred Date *</label>
+            <label className="mb-1.5 block text-sm font-semibold text-primary">Preferred Date *</label>
             <input required type="date" className={inputCls} value={date} onChange={(e) => setDate(e.target.value)} />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-forest">
+            <label className="mb-1.5 block text-sm font-semibold text-primary">
               {isMaint ? "Maintenance Type" : "Property Type"}
             </label>
             <select className={inputCls} value={serviceType} onChange={(e) => setServiceType(e.target.value)}>
@@ -91,7 +91,7 @@ export function BookingForm({
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold text-forest">
+          <label className="mb-1.5 block text-sm font-semibold text-primary">
             {isMaint ? "Installed System Details & Issue" : "Location & Roof Details"}
           </label>
           <textarea

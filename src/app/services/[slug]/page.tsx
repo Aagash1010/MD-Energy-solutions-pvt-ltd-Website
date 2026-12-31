@@ -46,23 +46,23 @@ export default async function ServiceDetailPage({
       <section className="section-container py-16 space-y-12">
         <div className="grid gap-8 lg:grid-cols-12">
           <Card className="lg:col-span-7 p-6 sm:p-8 space-y-5">
-            <h2 className="text-xl font-bold text-forest">What&apos;s Included</h2>
-            <ul className="space-y-3">
+            <h2 className="text-xl font-bold text-primary">What&apos;s Included</h2>
+            <ul className="space-y-3.5">
               {service.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-midnight/85">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-solar-green" />
+                <li key={item} className="flex items-start gap-3 text-sm text-ink-primary/90 leading-relaxed">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-secondary" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </Card>
 
-          <Card className="lg:col-span-5 p-6 sm:p-8 space-y-5 bg-forest text-white border-forest">
+          <Card className="lg:col-span-5 p-6 sm:p-8 space-y-5 bg-primary text-white border-primary">
             <h2 className="text-xl font-bold">Ideal For</h2>
             <ul className="space-y-2.5 text-sm text-white/85">
               {service.idealFor.map((item) => (
                 <li key={item} className="flex items-center gap-2.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-solar-yellow" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -87,14 +87,14 @@ export default async function ServiceDetailPage({
         </div>
 
         <div>
-          <h2 className="mb-6 text-2xl font-bold text-forest">Typical Process</h2>
+          <h2 className="mb-6 text-2xl font-bold text-primary">Typical Process</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.workflow.map((step, i) => (
-              <Card key={step} className="p-5">
-                <span className="text-xs font-bold uppercase tracking-wider text-solar-green">
+              <Card key={step} interactive className="p-5">
+                <span className="text-xs font-bold uppercase tracking-wider text-secondary tabular-nums">
                   Step 0{i + 1}
                 </span>
-                <p className="mt-2 text-sm font-semibold text-forest">{step}</p>
+                <p className="mt-2 text-sm font-semibold text-primary leading-snug">{step}</p>
               </Card>
             ))}
           </div>

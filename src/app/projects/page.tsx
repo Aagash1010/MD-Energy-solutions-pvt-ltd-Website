@@ -21,21 +21,21 @@ export default function ProjectsPage() {
       <section className="section-container py-16">
         <div className="grid gap-6 md:grid-cols-3">
           {SAMPLE_PROJECTS.map((project) => (
-            <Card key={project.slug} className="flex flex-col overflow-hidden">
-              <div className="flex h-40 items-center justify-center bg-gradient-to-br from-midnight via-forest to-solar-green/80 p-6 text-white">
+            <Card key={project.slug} interactive className="flex flex-col overflow-hidden">
+              <div className="flex h-44 items-center justify-center bg-gradient-to-br from-primary via-primary-light to-secondary p-6 text-white">
                 <div className="text-center">
-                  <p className="text-xs uppercase tracking-widest text-solar-yellow">Sample Entry</p>
-                  <p className="mt-1 text-2xl font-bold">{project.capacity}</p>
-                  <p className="text-xs text-white/75">{project.systemType}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Sample Entry</p>
+                  <p className="mt-1.5 text-2xl font-bold tracking-tight tabular-nums">{project.capacity}</p>
+                  <p className="mt-0.5 text-xs text-white/75">{project.systemType}</p>
                 </div>
               </div>
               <div className="flex flex-1 flex-col p-6 space-y-3">
-                <div className="flex items-center gap-1.5 text-xs text-midnight/60">
-                  <MapPin className="h-3.5 w-3.5 text-solar-green" />
+                <div className="flex items-center gap-1.5 text-xs text-ink-secondary">
+                  <MapPin className="h-3.5 w-3.5 text-secondary" />
                   <span>{project.location}</span>
                 </div>
-                <h2 className="text-lg font-bold text-forest">{project.title}</h2>
-                <p className="flex-1 text-sm text-midnight/70 leading-relaxed">{project.summary}</p>
+                <h2 className="text-lg font-bold text-primary">{project.title}</h2>
+                <p className="flex-1 text-sm text-ink-body leading-relaxed">{project.summary}</p>
                 <div className="pt-3">
                   <Link
                     href={`/projects/${project.slug}`}
@@ -48,7 +48,7 @@ export default function ProjectsPage() {
             </Card>
           ))}
         </div>
-        <div className="mt-10 rounded-2xl border border-surface-border bg-surface-alt p-4 text-xs text-midnight/65">
+        <div className="mt-10 rounded-2xl border border-surface-border bg-surface-alt p-4 text-xs text-ink-body">
           <Badge variant="outline" className="mr-2">Note</Badge>
           Authentic project photography and verified metrics will be published directly from the Admin Dashboard in Phase 07.
         </div>

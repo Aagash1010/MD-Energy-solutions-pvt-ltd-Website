@@ -3,24 +3,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-green focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         primary:
-          "bg-solar-green text-white hover:bg-solar-greenDark shadow-sm hover:shadow-md",
+          "bg-secondary text-white hover:bg-secondary-700 shadow-sm hover:shadow-md",
         solar:
-          "bg-solar-yellow text-midnight hover:bg-solar-yellowWarm shadow-sm hover:shadow-md",
+          "bg-accent text-primary font-bold hover:bg-accent-dark shadow-md hover:shadow-lg",
         forest:
-          "bg-forest text-white hover:bg-forest-700 shadow-sm hover:shadow-md",
+          "bg-primary text-white hover:bg-primary-light shadow-sm hover:shadow-md",
         outline:
-          "border border-surface-border bg-white/90 text-forest hover:bg-forest-50 hover:border-forest/30",
+          "border-2 border-primary/30 bg-white text-primary hover:bg-primary hover:text-white hover:border-primary shadow-sm",
         outlineLight:
-          "border border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20",
-        ghost: "text-forest hover:bg-forest-50",
+          "border border-white/55 bg-primary/55 text-white backdrop-blur-md hover:bg-white hover:text-primary hover:border-white shadow-sm",
+        ghost: "text-primary hover:bg-primary/10",
       },
       size: {
-        sm: "h-9 px-4 text-xs",
+        sm: "h-10 px-4 text-xs sm:text-sm",
         md: "h-11 px-6 text-sm",
         lg: "h-12 px-7 text-base",
         icon: "h-10 w-10",

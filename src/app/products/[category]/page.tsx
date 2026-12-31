@@ -47,20 +47,20 @@ export default async function ProductCategoryPage({
       description={categoryMeta[key].desc}
     >
       <section className="section-container py-16 space-y-8">
-        <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-solar-green">
+        <Link href="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-secondary transition-colors">
           <ArrowLeft className="h-4 w-4" /> All Products &amp; Packages
         </Link>
         <div className="grid gap-6 md:grid-cols-2">
           {items.map((p) => (
-            <Card key={p.id} className="p-6 space-y-3">
+            <Card key={p.id} interactive className="p-6 space-y-3">
               <div className="flex items-center justify-between">
                 <Badge>{p.rating}</Badge>
-                <span className="text-xs text-midnight/55">{p.brand}</span>
+                <span className="text-xs text-ink-secondary">{p.brand}</span>
               </div>
-              <h2 className="text-lg font-bold text-forest">{p.name}</h2>
-              <p className="text-sm text-midnight/75 leading-relaxed">{p.summary}</p>
+              <h2 className="text-lg font-bold text-primary">{p.name}</h2>
+              <p className="text-sm text-ink-body leading-relaxed">{p.summary}</p>
               <div className="flex items-center justify-between pt-3 border-t border-surface-border">
-                <span className="text-xs text-midnight/55">{p.warrantyNote}</span>
+                <span className="text-xs text-ink-secondary">{p.warrantyNote}</span>
                 <Link href="/quote" className={buttonVariants({ variant: "outline", size: "sm" })}>
                   Request Quote <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

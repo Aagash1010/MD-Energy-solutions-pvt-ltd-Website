@@ -37,10 +37,10 @@ export default async function BlogDetailPage({
       description={post.excerpt}
     >
       <section className="section-container py-16 max-w-3xl space-y-8">
-        <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-solar-green">
+        <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-secondary transition-colors">
           <ArrowLeft className="h-4 w-4" /> Back to Articles
         </Link>
-        <Card className="p-8 space-y-5 text-base leading-relaxed text-midnight/85">
+        <Card className="p-8 space-y-5 text-base leading-relaxed text-ink-primary/90">
           {post.content.map((para, idx) => (
             <p key={idx}>{para}</p>
           ))}

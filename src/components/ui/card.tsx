@@ -3,12 +3,14 @@ import { cn } from "@/lib/utils";
 
 export function Card({
   className,
+  interactive = false,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: React.HTMLAttributes<HTMLDivElement> & { interactive?: boolean }) {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-surface-border bg-white shadow-card",
+        "rounded-2xl border border-primary/14 bg-surface-card shadow-card",
+        interactive && "card-3d-surface hover:border-secondary/45",
         className,
       )}
       {...props}
@@ -24,10 +26,10 @@ export function Badge({
   variant?: "default" | "solar" | "dark" | "outline";
 }) {
   const styles = {
-    default: "bg-forest-50 text-forest border-forest/10",
-    solar: "bg-solar-yellow/20 text-midnight border-solar-yellow/40",
-    dark: "bg-white/10 text-white border-white/20",
-    outline: "bg-transparent text-forest border-surface-border",
+    default: "bg-secondary-50 text-secondary-700 border-secondary/30",
+    solar: "bg-accent-soft text-primary border-accent/45",
+    dark: "bg-white/12 text-white border-white/25",
+    outline: "bg-surface text-primary border-primary/20",
   };
   return (
     <span

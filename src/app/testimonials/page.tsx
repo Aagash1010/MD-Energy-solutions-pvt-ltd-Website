@@ -19,13 +19,13 @@ export default function TestimonialsPage() {
     >
       <section className="section-container py-16">
         <Card className="mx-auto max-w-2xl p-10 text-center space-y-4">
-          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-forest-50 text-solar-green">
+          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-secondary-50 text-secondary">
             <MessageSquareQuote className="h-7 w-7" />
           </div>
-          <h2 className="text-xl font-bold text-forest">
+          <h2 className="text-xl font-bold text-primary">
             Awaiting Verified Customer Reviews
           </h2>
-          <p className="text-sm text-midnight/70 leading-relaxed">
+          <p className="text-sm text-ink-body leading-relaxed">
             No fabricated testimonials are displayed here. Verified reviews with
             customer consent will be managed and published from the Admin
             Dashboard (`CustomerReview` module) once live.

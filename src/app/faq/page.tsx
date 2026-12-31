@@ -19,8 +19,8 @@ export default function FaqPage() {
     >
       <section className="section-container py-16 max-w-4xl space-y-10">
         <FaqAccordion items={FAQ_ITEMS} />
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-surface-border bg-surface-alt p-6">
-          <p className="text-sm font-medium text-forest">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-surface-border bg-white p-6 shadow-card">
+          <p className="text-sm font-medium text-primary">
             Still have a question? Speak directly with our team.
           </p>
           <Link href="/contact" className={buttonVariants({ variant: "primary", size: "sm" })}>

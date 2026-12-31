@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calculator, Info } from "lucide-react";
 import { Badge, Card } from "@/components/ui/card";
+import { Tilt3D } from "@/components/ui/Tilt3D";
 import { buttonVariants } from "@/components/ui/button";
 import {
   calculateSolarEstimate,
@@ -34,26 +35,26 @@ export function SavingsScene() {
     <section
       id="scene-savings"
       aria-label="Scene 04: Interactive Solar Savings Estimator"
-      className="bg-surface-alt py-24 sm:py-28"
+      className="bg-surface-alt py-24 sm:py-28 text-ink-primary"
     >
       <div className="section-container">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
             <Badge>04 · Solar Savings Estimator</Badge>
-            <h2 className="text-3xl font-bold tracking-tight text-forest sm:text-4xl leading-tight">
+            <h2 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl leading-[1.15]">
               Estimate Your System Capacity Before Site Inspection
             </h2>
-            <p className="text-midnight/75 leading-relaxed">
+            <p className="text-base text-ink-body leading-relaxed">
               Adjust your monthly electricity usage and system type to preview
               indicative generation and capacity. Final sizing always requires a
               professional rooftop inspection.
             </p>
 
-            <div className="space-y-4 pt-2">
+            <div className="space-y-5 pt-2">
               <div>
-                <div className="mb-2 flex items-center justify-between text-sm font-semibold text-forest">
+                <div className="mb-2.5 flex items-center justify-between text-sm font-semibold text-primary">
                   <label htmlFor="sj-kwh-slider">Monthly Consumption</label>
-                  <span>{monthlyKwh} kWh</span>
+                  <span className="tabular-nums font-bold text-secondary">{monthlyKwh} kWh</span>
                 </div>
                 <input
                   id="sj-kwh-slider"
@@ -63,29 +64,29 @@ export function SavingsScene() {
                   step={25}
                   value={monthlyKwh}
                   onChange={(e) => setMonthlyKwh(Number(e.target.value))}
-                  className="h-2 w-full cursor-pointer appearance-none rounded-full bg-forest/15 accent-solar-green"
+                  className="solar-range h-2 w-full cursor-pointer"
                 />
-                <div className="mt-1 flex justify-between text-[11px] text-midnight/50">
+                <div className="mt-1.5 flex justify-between text-xs font-medium text-ink-secondary tabular-nums">
                   <span>100 kWh</span>
                   <span>1,500 kWh</span>
                 </div>
               </div>
 
               <div>
-                <span className="mb-2 block text-sm font-semibold text-forest">
+                <span className="mb-2.5 block text-sm font-semibold text-primary">
                   System Type
                 </span>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-2.5">
                   {(["on-grid", "hybrid", "off-grid"] as SystemType[]).map(
                     (type) => (
                       <button
                         key={type}
                         type="button"
                         onClick={() => setSystemType(type)}
-                        className={`rounded-xl border px-3 py-2 text-xs font-semibold capitalize transition-all ${
+                        className={`cursor-pointer rounded-xl border-2 px-3 py-2.5 text-xs sm:text-sm font-semibold capitalize transition-all duration-200 ${
                           systemType === type
-                            ? "border-solar-green bg-solar-green text-white"
-                            : "border-surface-border bg-white text-forest hover:border-solar-green/50"
+                            ? "border-secondary bg-secondary text-white shadow-md"
+                            : "border-primary/20 bg-white text-primary hover:border-secondary hover:bg-secondary-50"
                         }`}
                       >
                         {type}
@@ -114,71 +115,73 @@ export function SavingsScene() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <Card className="p-6 sm:p-8 space-y-6">
-              <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl bg-forest-50 p-4">
-                  <p className="text-xs font-medium text-forest/70">
-                    Indicative Capacity
-                  </p>
-                  <p className="mt-1 text-2xl font-bold text-forest">
-                    {result.recommendedKw.toFixed(1)} kWp
-                  </p>
+          <div className="lg:col-span-7 perspective-stage">
+            <Tilt3D maxTilt={2.5} perspective={1300} glare={false} className="rounded-2xl">
+              <Card className="p-6 sm:p-8 space-y-6">
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <div className="rounded-2xl border border-secondary/25 bg-secondary-50 p-4">
+                    <p className="text-xs font-semibold text-secondary-700">
+                      Indicative Capacity
+                    </p>
+                    <p className="mt-1.5 text-2xl font-bold tracking-tight text-primary tabular-nums">
+                      {result.recommendedKw.toFixed(1)} kWp
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-primary/15 bg-surface p-4">
+                    <p className="text-xs font-semibold text-ink-body">
+                      Est. Monthly Yield
+                    </p>
+                    <p className="mt-1.5 text-2xl font-bold tracking-tight text-primary tabular-nums">
+                      {result.monthlyGenerationKwh} kWh
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-accent/40 bg-accent-soft p-4">
+                    <p className="text-xs font-semibold text-primary/85">
+                      Est. Monthly Offset
+                    </p>
+                    <p className="mt-1.5 text-2xl font-bold tracking-tight text-primary tabular-nums">
+                      {formatLkr(result.estimatedMonthlySavingsLkr)}
+                    </p>
+                  </div>
                 </div>
-                <div className="rounded-2xl bg-sky-soft p-4">
-                  <p className="text-xs font-medium text-midnight/65">
-                    Est. Monthly Yield
-                  </p>
-                  <p className="mt-1 text-2xl font-bold text-midnight">
-                    {result.monthlyGenerationKwh} kWh
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-solar-yellow/15 p-4">
-                  <p className="text-xs font-medium text-midnight/70">
-                    Est. Monthly Offset
-                  </p>
-                  <p className="mt-1 text-2xl font-bold text-midnight">
-                    {formatLkr(result.estimatedMonthlySavingsLkr)}
-                  </p>
-                </div>
-              </div>
 
-              {/* Coverage Bar */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-semibold text-midnight/70">
-                  <span>Estimated Demand Coverage</span>
-                  <span className="text-solar-green">{coveragePct}%</span>
+                {/* Coverage Bar */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-primary">
+                    <span>Estimated Demand Coverage</span>
+                    <span className="text-secondary font-bold tabular-nums">{coveragePct}%</span>
+                  </div>
+                  <div className="h-3 overflow-hidden rounded-full bg-surface-alt border border-primary/10">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-secondary to-accent transition-all duration-300"
+                      style={{ width: `${coveragePct}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="h-3 overflow-hidden rounded-full bg-surface-alt">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-solar-green to-solar-yellow transition-all duration-300"
-                    style={{ width: `${coveragePct}%` }}
-                  />
-                </div>
-              </div>
 
-              <div className="grid gap-4 border-t border-surface-border pt-5 sm:grid-cols-2 text-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-midnight/65">Indicative Cost*</span>
-                  <span className="font-bold text-forest">
-                    {formatLkr(result.indicativeCostLkr)}
-                  </span>
+                <div className="grid gap-4 border-t border-primary/12 pt-5 sm:grid-cols-2 text-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium text-ink-body">Indicative Cost*</span>
+                    <span className="font-bold text-primary tabular-nums">
+                      {formatLkr(result.indicativeCostLkr)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium text-ink-body">Est. Annual Yield</span>
+                    <span className="font-bold text-primary tabular-nums">
+                      {result.annualGenerationKwh.toLocaleString()} kWh
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-midnight/65">Est. Annual Yield</span>
-                  <span className="font-bold text-forest">
-                    {result.annualGenerationKwh.toLocaleString()} kWh
-                  </span>
-                </div>
-              </div>
 
-              <p className="flex items-start gap-2 rounded-xl bg-surface p-3 text-xs text-midnight/65 leading-relaxed">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-solar-green" />
-                *Placeholder assumptions used during development (non-guaranteed
-                estimates). Final system capacity, pricing, and yield require a
-                site inspection and confirmed tariff settings.
-              </p>
-            </Card>
+                <p className="flex items-start gap-2.5 rounded-xl border border-primary/12 bg-surface p-3.5 text-xs text-ink-body leading-relaxed">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
+                  *Placeholder assumptions used during development (non-guaranteed
+                  estimates). Final system capacity, pricing, and yield require a
+                  site inspection and confirmed tariff settings.
+                </p>
+              </Card>
+            </Tilt3D>
           </div>
         </div>
       </div>

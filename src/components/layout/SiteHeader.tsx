@@ -47,8 +47,8 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         isLightText
-          ? "bg-transparent border-b border-transparent"
-          : "bg-white/95 backdrop-blur-md border-b border-surface-border shadow-sm",
+          ? "bg-gradient-to-b from-primary/70 via-primary/35 to-transparent border-b border-white/10"
+          : "bg-white/95 backdrop-blur-md border-b border-primary/12 shadow-sm",
       )}
     >
       <div className="section-container flex h-20 items-center justify-between gap-4">
@@ -68,25 +68,36 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
               >
                 <button
                   type="button"
+                  onClick={() =>
+                    setOpenDropdown((prev) =>
+                      prev === item.label ? null : item.label,
+                    )
+                  }
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                    "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors",
                     isLightText
-                      ? "text-white/90 hover:text-white hover:bg-white/10"
-                      : "text-midnight/80 hover:text-forest hover:bg-forest-50",
+                      ? "text-white hover:text-white hover:bg-white/15"
+                      : "text-primary hover:text-secondary hover:bg-secondary-50",
                   )}
                   aria-expanded={openDropdown === item.label}
                 >
                   {item.label}
-                  <ChevronDown className="h-3.5 w-3.5" />
+                  <ChevronDown
+                    className={cn(
+                      "h-3.5 w-3.5 transition-transform duration-200",
+                      openDropdown === item.label && "rotate-180",
+                    )}
+                  />
                 </button>
                 {openDropdown === item.label && (
-                  <div className="absolute left-0 top-full pt-2 w-56">
-                    <div className="rounded-2xl border border-surface-border bg-white p-2 shadow-elevated">
+                  <div className="absolute left-0 top-full pt-2 w-60">
+                    <div className="rounded-2xl border border-primary/15 bg-white p-2 shadow-elevated">
                       {item.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-midnight/85 hover:bg-forest-50 hover:text-forest transition-colors"
+                          onClick={() => setOpenDropdown(null)}
+                          className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-primary hover:bg-secondary-50 hover:text-secondary transition-colors"
                         >
                           {child.label}
                         </Link>
@@ -100,10 +111,10 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                  "rounded-full px-3.5 py-2 text-sm font-semibold transition-colors",
                   isLightText
-                    ? "text-white/90 hover:text-white hover:bg-white/10"
-                    : "text-midnight/80 hover:text-forest hover:bg-forest-50",
+                    ? "text-white hover:text-white hover:bg-white/15"
+                    : "text-primary hover:text-secondary hover:bg-secondary-50",
                 )}
               >
                 {item.label}
@@ -112,14 +123,14 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
           )}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-4">
           <a
             href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
             className={cn(
-              "inline-flex items-center gap-1.5 text-sm font-medium transition-colors",
+              "inline-flex items-center gap-1.5 text-sm font-semibold transition-colors",
               isLightText
-                ? "text-white/90 hover:text-solar-yellow"
-                : "text-forest hover:text-solar-green",
+                ? "text-white hover:text-accent-light"
+                : "text-primary hover:text-secondary",
             )}
           >
             <Phone className="h-4 w-4" />
@@ -128,7 +139,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
           <Link
             href="/quote"
             className={buttonVariants({
-              variant: isLightText ? "solar" : "primary",
+              variant: isLightText ? "solar" : "forest",
               size: "sm",
             })}
           >
@@ -139,10 +150,10 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
         <button
           type="button"
           className={cn(
-            "inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border transition-colors",
+            "inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border-2 transition-colors",
             isLightText
-              ? "border-white/25 text-white hover:bg-white/10"
-              : "border-surface-border text-forest hover:bg-forest-50",
+              ? "border-white/40 bg-primary/30 text-white hover:bg-white/15"
+              : "border-primary/20 bg-surface text-primary hover:bg-secondary-50",
           )}
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -153,12 +164,12 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-surface-border bg-white px-4 pb-6 pt-4 shadow-elevated">
+        <div className="lg:hidden border-t border-primary/15 bg-white px-4 pb-6 pt-4 shadow-elevated">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-sm font-medium text-midnight hover:bg-forest-50 hover:text-forest"
+              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-primary hover:bg-secondary-50 hover:text-secondary"
             >
               Home
             </Link>
@@ -167,7 +178,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-midnight hover:bg-forest-50 hover:text-forest"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-primary hover:bg-secondary-50 hover:text-secondary"
               >
                 {item.label}
               </Link>
@@ -175,15 +186,15 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-sm font-medium text-midnight hover:bg-forest-50 hover:text-forest"
+              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-primary hover:bg-secondary-50 hover:text-secondary"
             >
               Contact
             </Link>
-            <div className="mt-4 flex flex-col gap-2.5 border-t border-surface-border pt-4">
+            <div className="mt-4 flex flex-col gap-2.5 border-t border-primary/12 pt-4">
               <Link
                 href="/quote"
                 onClick={() => setMobileOpen(false)}
-                className={buttonVariants({ variant: "primary", size: "md" })}
+                className={buttonVariants({ variant: "forest", size: "md" })}
               >
                 {siteConfig.quoteCtaLabel}
               </Link>

@@ -1,6 +1,20 @@
 import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/config";
+
+const fontSans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const fontDisplay = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -10,8 +24,8 @@ export const metadata: Metadata = {
   description:
     "Modern residential, commercial, and industrial solar installations, energy storage, and maintenance services in Sri Lanka.",
   icons: {
-    icon: "/images/md-energy-logo.jpg",
-    apple: "/images/md-energy-logo.jpg",
+    icon: "/images/md-energy-mark.png",
+    apple: "/images/md-energy-mark.png",
   },
 };
 
@@ -21,8 +35,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-surface font-sans text-midnight antialiased">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${fontSans.variable} ${fontDisplay.variable}`}
+    >
+      <body className="min-h-screen bg-surface font-sans text-ink-primary antialiased selection:bg-secondary/20 selection:text-primary">
         {children}
       </body>
     </html>

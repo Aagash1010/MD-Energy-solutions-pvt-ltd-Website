@@ -37,20 +37,20 @@ export default function AboutPage() {
               desc: "Clear quotations, explicit warranty documentation, and dedicated portals for tracking inspections and service visits.",
             },
           ].map((item) => (
-            <Card key={item.title} className="p-7 space-y-3">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-forest-50 text-solar-green">
+            <Card key={item.title} interactive className="p-7 space-y-3.5">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary-50 text-secondary">
                 <item.icon className="h-5 w-5" />
               </div>
-              <h2 className="text-lg font-bold text-forest">{item.title}</h2>
-              <p className="text-sm text-midnight/75 leading-relaxed">{item.desc}</p>
+              <h2 className="text-lg font-bold text-primary">{item.title}</h2>
+              <p className="text-sm text-ink-body leading-relaxed">{item.desc}</p>
             </Card>
           ))}
         </div>
 
-        <Card className="p-8 bg-forest text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <Card className="p-8 sm:p-10 bg-primary text-white border-primary flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <h2 className="text-2xl font-bold">Ready to evaluate your rooftop?</h2>
-            <p className="text-sm text-white/80">
+            <h2 className="text-2xl font-bold text-shine-light">Ready to evaluate your rooftop?</h2>
+            <p className="text-sm text-white/75 leading-relaxed">
               Official company registration, certifications, and team profiles can be updated here once confirmed by the client.
             </p>
           </div>

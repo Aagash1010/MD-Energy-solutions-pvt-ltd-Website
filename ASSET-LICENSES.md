@@ -30,7 +30,7 @@ Under the [Pexels License](https://www.pexels.com/license/), photos and videos m
 | Aerial home video | https://www.pexels.com/video/luxurious-modern-home-with-tropical-garden-aerial-view-39105127/ | Reference logged (drop into `public/media/videos/hero-aerial.mp4`) |
 | Rooftop preparation video | https://www.pexels.com/video/two-men-safely-installing-cables-and-steel-railings-8853466/ | Reference logged |
 | Carrying solar panels video | https://www.pexels.com/video/two-men-carrying-a-solar-panel-for-installation-8853491/ | Reference logged |
-| Panel mounting video | https://www.pexels.com/video/two-men-mounting-solar-panels-with-clamps-8853485/ | Reference logged |
+| Panel mounting video | https://www.pexels.com/video/two-men-mounting-solar-panels-with-clamps-8853485/ | Downloaded locally as `public/media/videos/hero-solar.mp4` (1920x1080 24fps) |
 | Hardhat mounting video | https://www.pexels.com/video/man-with-hardhat-mounting-solar-panels-using-a-wrench-8853490/ | Reference logged |
 | Completed solar drone video | https://www.pexels.com/video/drone-footage-of-a-house-with-solar-panels-15046674/ | Reference logged |
 

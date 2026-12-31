@@ -39,28 +39,28 @@ export default function ProductsPage() {
 
         {/* Packages */}
         <div>
-          <h2 className="mb-6 text-2xl font-bold text-forest">Indicative Packages</h2>
+          <h2 className="mb-6 text-2xl font-bold text-primary">Indicative Packages</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {SOLAR_PACKAGES.map((pkg) => (
-              <Card key={pkg.slug} className="flex flex-col p-6 space-y-4">
+              <Card key={pkg.slug} interactive className="flex flex-col p-6 space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <Badge>{pkg.systemType}</Badge>
-                  <span className="text-xs font-semibold text-midnight/60">{pkg.capacity}</span>
+                  <span className="text-xs font-semibold text-ink-secondary">{pkg.capacity}</span>
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-forest">{pkg.name}</h3>
-                  <p className="text-xs text-midnight/65 mt-1">{pkg.target}</p>
+                  <h3 className="text-lg font-bold text-primary">{pkg.name}</h3>
+                  <p className="text-xs text-ink-secondary mt-1">{pkg.target}</p>
                 </div>
-                <ul className="flex-1 space-y-2 text-sm text-midnight/80">
+                <ul className="flex-1 space-y-2.5 text-sm text-ink-primary/85">
                   {pkg.features.map((f) => (
                     <li key={f} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-solar-green" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-secondary" />
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="border-t border-surface-border pt-4 flex items-center justify-between">
-                  <span className="text-xs font-bold text-forest">{pkg.priceLabel}</span>
+                  <span className="text-xs font-bold text-primary">{pkg.priceLabel}</span>
                   <Link href="/quote" className={buttonVariants({ variant: "primary", size: "sm" })}>
                     Enquire
                   </Link>
@@ -72,15 +72,15 @@ export default function ProductsPage() {
 
         {/* Featured Equipment */}
         <div>
-          <h2 className="mb-6 text-2xl font-bold text-forest">Hardware Categories (Placeholder)</h2>
+          <h2 className="mb-6 text-2xl font-bold text-primary">Hardware Categories (Placeholder)</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {PRODUCTS.map((p) => (
-              <Card key={p.id} className="p-6 space-y-3">
+              <Card key={p.id} interactive className="p-6 space-y-3">
                 <Badge variant="outline" className="capitalize">{p.category}</Badge>
-                <h3 className="text-base font-bold text-forest">{p.name}</h3>
-                <p className="text-xs font-semibold text-solar-green">{p.rating} · {p.brand}</p>
-                <p className="text-sm text-midnight/70 leading-relaxed">{p.summary}</p>
-                <p className="text-[11px] text-midnight/50 pt-1">{p.warrantyNote}</p>
+                <h3 className="text-base font-bold text-primary">{p.name}</h3>
+                <p className="text-xs font-semibold text-secondary">{p.rating} · {p.brand}</p>
+                <p className="text-sm text-ink-body leading-relaxed">{p.summary}</p>
+                <p className="text-[11px] text-ink-secondary pt-1">{p.warrantyNote}</p>
               </Card>
             ))}
           </div>
