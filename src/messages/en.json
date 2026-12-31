@@ -1,0 +1,50 @@
+{
+  "nav": {
+    "home": "Home",
+    "solutions": "Solutions",
+    "products": "Products",
+    "projects": "Projects",
+    "calculator": "Calculator",
+    "maintenance": "Maintenance",
+    "about": "About",
+    "contact": "Contact",
+    "portal": "Customer Portal",
+    "quote": "Request a Quotation"
+  },
+  "hero": {
+    "eyebrow": "Sri Lanka Renewable Energy",
+    "title": "Power Your Future with Solar Energy",
+    "subtitle": "From sunlight to a sustainable future — engineered residential, commercial, and industrial solar installations backed by dependable maintenance.",
+    "primaryCta": "Request a Quotation",
+    "secondaryCta": "Explore Solar Solutions"
+  },
+  "journey": {
+    "scene01Label": "01 · Sunrise & Energy",
+    "scene02Label": "02 · Precision Installation",
+    "scene03Label": "03 · Interactive Energy Flow",
+    "scene04Label": "04 · Solar Savings",
+    "scene05Label": "05 · Care & Maintenance",
+    "scene06Label": "06 · Sustainable Future",
+    "energyFlow": {
+      "title": "How Solar Power Moves Through Your Home",
+      "subtitle": "Switch between system architectures to see how sunlight, battery storage, and the national grid work together.",
+      "onGrid": "On-Grid",
+      "offGrid": "Off-Grid",
+      "hybrid": "Hybrid"
+    },
+    "maintenance": {
+      "title": "Keep Your Solar Array Performing Cleanly",
+      "subtitle": "Slide to compare a dust-covered array with a freshly serviced installation. Regular inspection and gentle cleaning protect long-term reliability.",
+      "cta": "Schedule Solar Maintenance",
+      "before": "Dust Buildup",
+      "after": "Serviced & Clean"
+    },
+    "closing": {
+      "title": "Start Your Solar Journey Today",
+      "subtitle": "Speak with our engineering team to evaluate your rooftop, estimate generation, and plan a dependable solar installation.",
+      "quote": "Request a Quotation",
+      "inspect": "Book a Site Inspection",
+      "contact": "Contact Us"
+    }
+  }
+}

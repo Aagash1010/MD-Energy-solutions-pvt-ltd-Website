@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, sans-serif;
+  --color-forest: #073b2a;
+  --color-solar-green: #16a34a;
+  --color-solar-yellow: #ffc928;
+  --color-midnight: #0b1628;
+  --color-surface: #f7faf8;
+  --color-sky-tint: #ddf3ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-surface);
+  color: var(--color-midnight);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section-container {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
