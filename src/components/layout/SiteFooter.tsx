@@ -13,7 +13,7 @@ export function SiteFooter() {
           <div className="space-y-4">
             <BrandLogo variant="light" />
             <p className="text-sm leading-relaxed text-white/65">
-              {siteConfig.tagline}. Placeholder company details can be updated
+              {siteConfig.tagline} Placeholder company details can be updated
               anytime from the administration settings.
             </p>
           </div>

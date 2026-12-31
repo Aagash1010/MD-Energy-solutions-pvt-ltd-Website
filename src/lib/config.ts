@@ -8,8 +8,9 @@ export const SUPPORTED_LOCALES: Locale[] = ["en", "ta"];
  * Replace with database CompanySettings in Phase 05.
  */
 export const siteConfig = {
-  companyName: process.env.NEXT_PUBLIC_COMPANY_NAME ?? "Dilakshan Solar",
-  tagline: "Engineering Sri Lanka's Clean Energy Transition",
+  companyName:
+    process.env.NEXT_PUBLIC_COMPANY_NAME ?? "MD Energy Solutions (Pvt) Ltd",
+  tagline: "Clean Energy, Trusted Solutions.",
   phone: process.env.NEXT_PUBLIC_PHONE_NUMBER ?? "+94 77 000 0000",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "94770000000",
   email: "info@example.lk",

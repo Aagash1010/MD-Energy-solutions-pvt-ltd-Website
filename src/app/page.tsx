@@ -1,14 +1,14 @@
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { WhatsappFab } from "@/components/layout/WhatsappFab";
-import { SolarJourney } from "@/components/solar-journey/SolarJourney";
+import { CinematicSolarExperience } from "@/components/cinematic/CinematicSolarExperience";
 
 export default function HomePage() {
   return (
     <>
       <SiteHeader transparent />
       <main>
-        <SolarJourney />
+        <CinematicSolarExperience />
       </main>
       <SiteFooter />
       <WhatsappFab />

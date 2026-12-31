@@ -5,12 +5,13 @@
 :root {
   --font-sans: "Plus Jakarta Sans", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
   --font-tamil: "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, sans-serif;
-  --color-forest: #073b2a;
-  --color-solar-green: #16a34a;
-  --color-solar-yellow: #ffc928;
-  --color-midnight: #0b1628;
-  --color-surface: #f7faf8;
+  --color-midnight: #07141f;
+  --color-forest: #073d32;
+  --color-solar-green: #16c784;
+  --color-solar-yellow: #ffca48;
+  --color-surface: #f8faf7;
   --color-sky-tint: #ddf3ff;
+  --color-charcoal: #17212b;
 }
 
 html {

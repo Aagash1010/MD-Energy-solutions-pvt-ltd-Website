@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   },
   description:
     "Modern residential, commercial, and industrial solar installations, energy storage, and maintenance services in Sri Lanka.",
+  icons: {
+    icon: "/images/md-energy-logo.jpg",
+    apple: "/images/md-energy-logo.jpg",
+  },
 };
 
 export default function RootLayout({

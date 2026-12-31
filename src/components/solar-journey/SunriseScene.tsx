@@ -175,7 +175,7 @@ export function SunriseScene() {
         <div className="max-w-2xl space-y-6">
           <Badge variant="dark">
             <Sun className="h-3.5 w-3.5 text-solar-yellow" />
-            01 · From Sunlight to a Sustainable Future
+            {siteConfig.tagline}
           </Badge>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl leading-[1.06]">
             Power Your Future with{" "}
